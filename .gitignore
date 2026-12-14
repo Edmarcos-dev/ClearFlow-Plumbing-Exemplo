@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vite/
+
+# Existing separate project kept outside this repository
+/clearflow-plumbing/
