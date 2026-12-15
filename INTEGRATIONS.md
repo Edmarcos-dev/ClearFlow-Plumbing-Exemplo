@@ -1,0 +1,22 @@
+# Lead and review integrations
+
+The page stays static until a client account is connected. No CRM credentials are stored in this repository.
+
+## Contact form / CRM
+
+The form validates its fields, then follows one of two paths:
+
+- With `VITE_LEAD_ENDPOINT` empty, it opens an email draft using `VITE_CONTACT_EMAIL`. The bundled demo address is reserved and cannot receive messages.
+- With `VITE_LEAD_ENDPOINT` set, it POSTs the request as JSON (`name`, `email`, `phone`, `service`, `message`) over HTTPS. A successful 2xx response is required before the UI reports that the request was sent.
+
+For a CRM such as Jobber, use its hosted/embedded request form or a small server-side adapter/webhook that accepts this JSON and creates a request in the CRM. A provider-specific API key must live on that server, never in frontend code or a `VITE_` variable. Configure CORS on the adapter for the deployed site domain. Client setup: copy `.env.example` to `.env.local`, enter the public endpoint and real contact email, then rebuild and deploy.
+
+## Reviews
+
+`VITE_REVIEW_URL` reveals the “Read our reviews” link only when a valid HTTPS profile URL is configured. This link sends visitors to the real review platform; it does not create or verify reviews and it does not trigger review invitations.
+
+For automatic review requests, connect the client's field-service CRM/reputation service (for example, Jobber + NiceJob or Housecall Pro) and configure invitations to run after a job is completed. The client must connect and authorize their own business accounts. Replace the review placeholder cards only with genuine reviews from that connected source, or add the provider's approved widget.
+
+## Environment notes
+
+Vite embeds `VITE_` settings in the public website bundle. Treat every such setting as visible to visitors. Only public URLs and display contact details belong here; secrets belong in a backend/serverless integration.

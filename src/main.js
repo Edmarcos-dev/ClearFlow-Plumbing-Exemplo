@@ -1,10 +1,96 @@
 import './style.css';
-const menu=document.querySelector('.menu-toggle');const nav=document.querySelector('#primary-nav');
-function closeMenu(){menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu');nav.classList.remove('is-open')}
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));menu.setAttribute('aria-label',open?'Open navigation menu':'Close navigation menu');nav.classList.toggle('is-open',!open)});
-nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-document.querySelector('#year').textContent=new Date().getFullYear();
-const reveal=document.querySelectorAll('.reveal');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});reveal.forEach(item=>observer.observe(item))}else reveal.forEach(item=>item.classList.add('is-visible'));
-const form=document.querySelector('#estimate-form');const status=document.querySelector('#form-status');const fields=[...form.querySelectorAll('input,select,textarea')];const messages={valueMissing:'Please complete this field.',typeMismatch:'Please enter a valid email address.',tooShort:'Please add a little more detail.'};
-function validate(field){const issue=field.validity.valueMissing?'valueMissing':field.validity.typeMismatch?'typeMismatch':field.validity.tooShort?'tooShort':'';document.querySelector(`#${field.id}-error`).textContent=issue?messages[issue]:'';field.setAttribute('aria-invalid',String(Boolean(issue)));return !issue}
-fields.forEach(field=>field.addEventListener('blur',()=>validate(field)));form.addEventListener('submit',event=>{event.preventDefault();const valid=fields.map(validate).every(Boolean);if(!valid){status.textContent='Please review the highlighted fields and try again.';form.querySelector('[aria-invalid="true"]')?.focus();return}const data=new FormData(form);const subject=`Plumbing service request — ${data.get('service')}`;const body=[`Name: ${data.get('name')}`,`Email: ${data.get('email')}`,`Phone: ${data.get('phone')}`,`Service: ${data.get('service')}`,'',`Problem: ${data.get('message')}`].join('\n');status.textContent='Opening your email app with a draft. The example inbox is not connected, so this message cannot reach ClearFlow until a real address is configured.';window.location.href=`mailto:hello@clearflowplumbing.example?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`});
+import { submitLead } from './integrations/lead-submission.js';
+import { configurePublicLinks } from './integrations/public-links.js';
+
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#primary-nav');
+
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false');
+  menu.setAttribute('aria-label', 'Open navigation menu');
+  nav.classList.remove('is-open');
+}
+
+menu.addEventListener('click', () => {
+  const isOpen = menu.getAttribute('aria-expanded') === 'true';
+  menu.setAttribute('aria-expanded', String(!isOpen));
+  menu.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+  nav.classList.toggle('is-open', !isOpen);
+});
+
+nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeMenu();
+});
+document.querySelector('#year').textContent = new Date().getFullYear();
+configurePublicLinks();
+
+const revealItems = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => observer.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add('is-visible'));
+}
+
+const form = document.querySelector('#estimate-form');
+const status = document.querySelector('#form-status');
+const submitButton = form.querySelector('[type="submit"]');
+const fields = [...form.querySelectorAll('input, select, textarea')];
+const messages = {
+  valueMissing: 'Please complete this field.',
+  typeMismatch: 'Please enter a valid email address.',
+  tooShort: 'Please add a little more detail.',
+};
+
+function validate(field) {
+  const issue = field.validity.valueMissing
+    ? 'valueMissing'
+    : field.validity.typeMismatch
+      ? 'typeMismatch'
+      : field.validity.tooShort
+        ? 'tooShort'
+        : '';
+  document.querySelector(`#${field.id}-error`).textContent = issue ? messages[issue] : '';
+  field.setAttribute('aria-invalid', String(Boolean(issue)));
+  return !issue;
+}
+
+fields.forEach((field) => field.addEventListener('blur', () => validate(field)));
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const isValid = fields.map(validate).every(Boolean);
+  if (!isValid) {
+    status.textContent = 'Please review the highlighted fields and try again.';
+    form.querySelector('[aria-invalid="true"]')?.focus();
+    return;
+  }
+
+  const payload = Object.fromEntries(new FormData(form));
+  submitButton.disabled = true;
+  status.textContent = 'Sending your request…';
+
+  try {
+    const result = await submitLead(payload);
+    if (result.mode === 'email-draft') {
+      status.textContent = 'Opening a draft in your email app. The example inbox is not connected and cannot receive this message.';
+      window.location.href = result.url;
+      return;
+    }
+
+    status.textContent = 'Your request was sent to the configured service.';
+    form.reset();
+    fields.forEach((field) => field.setAttribute('aria-invalid', 'false'));
+  } catch {
+    status.textContent = 'We could not send your request. Please try again or call our team.';
+  } finally {
+    submitButton.disabled = false;
+  }
+});

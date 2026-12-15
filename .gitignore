@@ -4,3 +4,6 @@ dist/
 
 # Existing separate project kept outside this repository
 /clearflow-plumbing/
+
+.env*
+!.env.example
