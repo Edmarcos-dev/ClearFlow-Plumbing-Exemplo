@@ -6,4 +6,5 @@ export const integrationConfig = {
   isDemoEmail: configuredEmail.length === 0,
   leadEndpoint: env.VITE_LEAD_ENDPOINT?.trim() || '',
   reviewUrl: env.VITE_REVIEW_URL?.trim() || '',
+  reviewFeedUrl: env.VITE_REVIEW_FEED_URL?.trim() || '',
 };

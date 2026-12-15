@@ -1,6 +1,7 @@
 import './style.css';
 import { submitLead } from './integrations/lead-submission.js';
 import { configurePublicLinks } from './integrations/public-links.js';
+import { initializeReviewsDialog } from './integrations/reviews.js';
 
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#primary-nav');
@@ -24,6 +25,7 @@ document.addEventListener('keydown', (event) => {
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
 configurePublicLinks();
+initializeReviewsDialog();
 
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -13,7 +13,7 @@ For a CRM such as Jobber, use its hosted/embedded request form or a small server
 
 ## Reviews
 
-`VITE_REVIEW_URL` reveals the “Read our reviews” link only when a valid HTTPS profile URL is configured. This link sends visitors to the real review platform; it does not create or verify reviews and it does not trigger review invitations.
+`VITE_REVIEW_URL` reveals the “Read reviews on Google” link inside the popup when a valid HTTPS profile URL is configured. `VITE_REVIEW_FEED_URL` can point to a HTTPS JSON endpoint returning `{ "reviews": [{ "name": "...", "comment": "...", "rating": 5 }] }`; the popup validates ratings and inserts all text safely. Without a feed, the popup displays clearly labeled fictional examples. The profile link does not create or verify reviews and it does not trigger invitations.
 
 For automatic review requests, connect the client's field-service CRM/reputation service (for example, Jobber + NiceJob or Housecall Pro) and configure invitations to run after a job is completed. The client must connect and authorize their own business accounts. Replace the review placeholder cards only with genuine reviews from that connected source, or add the provider's approved widget.
 
