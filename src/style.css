@@ -14,3 +14,5 @@
 .service-call{width:100%;margin-top:12px;border:1px solid #cbd6df;background:#fff;color:var(--navy);padding:11px 15px;font-size:12px}.service-call:hover{background:var(--navy);color:#fff}
 
 .service-card{display:flex;flex-direction:column}.service-card p{flex:1}.service-call{min-height:44px;flex:0 0 44px}
+
+.hero-contact-details{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.hero-contact-details .fictional-contact-note{margin:11px 0 0}.hero-email{color:#fff;font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:#f5a623;text-underline-offset:4px}.hero-email span{color:var(--orange);margin-left:5px}.email-demo-note{color:#c4d0da;font-size:9px}.footer-column small{font-size:9px;color:#aab9c7}
