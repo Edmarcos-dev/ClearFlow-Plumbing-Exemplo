@@ -17,6 +17,10 @@ For a CRM such as Jobber, use its hosted/embedded request form or a small server
 
 For automatic review requests, connect the client's field-service CRM/reputation service (for example, Jobber + NiceJob or Housecall Pro) and configure invitations to run after a job is completed. The client must connect and authorize their own business accounts. Replace the review placeholder cards only with genuine reviews from that connected source, or add the provider's approved widget.
 
+## Social profiles
+
+Set `VITE_WHATSAPP_URL`, `VITE_INSTAGRAM_URL`, and `VITE_TELEGRAM_URL` to the company's official HTTPS profile links. The footer shows each platform's name and icon while these values are empty, but keeps the items inactive until a real destination is configured. Set `VITE_INSTAGRAM_LABEL` to the official Instagram handle (for example, `@companyname`) to show it beside the Instagram icon. These values are public links, not secrets.
+
 ## Environment notes
 
 Vite embeds `VITE_` settings in the public website bundle. Treat every such setting as visible to visitors. Only public URLs and display contact details belong here; secrets belong in a backend/serverless integration.

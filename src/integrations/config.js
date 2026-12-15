@@ -7,4 +7,10 @@ export const integrationConfig = {
   leadEndpoint: env.VITE_LEAD_ENDPOINT?.trim() || '',
   reviewUrl: env.VITE_REVIEW_URL?.trim() || '',
   reviewFeedUrl: env.VITE_REVIEW_FEED_URL?.trim() || '',
+  socialLinks: {
+    whatsapp: env.VITE_WHATSAPP_URL?.trim() || '',
+    instagram: env.VITE_INSTAGRAM_URL?.trim() || '',
+    instagramLabel: env.VITE_INSTAGRAM_LABEL?.trim() || '',
+    telegram: env.VITE_TELEGRAM_URL?.trim() || '',
+  },
 };

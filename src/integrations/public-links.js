@@ -14,6 +14,33 @@ export function configurePublicLinks() {
     demoEmailNote.hidden = !integrationConfig.isDemoEmail;
   }
 
+  document.querySelectorAll('[data-social]').forEach((link) => {
+    const network = link.dataset.social;
+    const destination = integrationConfig.socialLinks[network];
+    const label = link.querySelector('[data-social-label]');
+
+    if (network === 'instagram' && integrationConfig.socialLinks.instagramLabel && label) {
+      label.textContent = integrationConfig.socialLinks.instagramLabel;
+    }
+
+    if (!destination) {
+      link.setAttribute('aria-disabled', 'true');
+      return;
+    }
+
+    try {
+      const socialUrl = new URL(destination);
+      if (socialUrl.protocol !== 'https:') throw new Error('Social profile URLs must use HTTPS.');
+      link.href = socialUrl.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.removeAttribute('aria-disabled');
+      link.setAttribute('aria-label', `${label?.textContent || network} (opens in a new tab)`);
+    } catch {
+      link.setAttribute('aria-disabled', 'true');
+    }
+  });
+
   const reviewLink = document.querySelector('[data-review-link]');
   if (!reviewLink || !integrationConfig.reviewUrl) return;
 
