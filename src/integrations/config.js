@@ -8,9 +8,9 @@ export const integrationConfig = {
   reviewUrl: env.VITE_REVIEW_URL?.trim() || '',
   reviewFeedUrl: env.VITE_REVIEW_FEED_URL?.trim() || '',
   socialLinks: {
-    whatsapp: env.VITE_WHATSAPP_URL?.trim() || '',
-    instagram: env.VITE_INSTAGRAM_URL?.trim() || '',
-    instagramLabel: env.VITE_INSTAGRAM_LABEL?.trim() || '',
-    telegram: env.VITE_TELEGRAM_URL?.trim() || '',
+    whatsapp: env.VITE_WHATSAPP_URL?.trim() || 'https://wa.me/15125550147',
+    instagram: env.VITE_INSTAGRAM_URL?.trim() || 'https://www.instagram.com/clearflowplumbingatx/',
+    instagramLabel: env.VITE_INSTAGRAM_LABEL?.trim() || '@clearflowplumbingatx',
+    telegram: env.VITE_TELEGRAM_URL?.trim() || 'https://t.me/+15125550147',
   },
 };

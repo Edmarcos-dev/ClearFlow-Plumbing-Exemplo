@@ -19,7 +19,7 @@ For automatic review requests, connect the client's field-service CRM/reputation
 
 ## Social profiles
 
-Set `VITE_WHATSAPP_URL`, `VITE_INSTAGRAM_URL`, and `VITE_TELEGRAM_URL` to the company's official HTTPS profile links. The footer shows each platform's name and icon while these values are empty, but keeps the items inactive until a real destination is configured. Set `VITE_INSTAGRAM_LABEL` to the official Instagram handle (for example, `@companyname`) to show it beside the Instagram icon. These values are public links, not secrets.
+The starter configuration opens WhatsApp and Telegram using the example phone number shown on the page (`+1 512 555-0147`) and uses `@clearflowplumbingatx` as the proposed Instagram handle. Replace these links and the handle with the company's verified contact details when its accounts are ready. The Instagram account must be created and the handle claimed on Instagram; setting this URL in the website does not create an account. These values are public links, not secrets.
 
 ## Environment notes
 
