@@ -69,7 +69,10 @@ body.reviews-open{overflow:hidden}
   .step-connector::after{margin:-4px 0 0;transform:rotate(135deg)}
 }
 .reviews-open-mobile{display:none}
+.faq-mobile-cta{display:none}
 @media(max-width:640px){
   .reviews-heading .reviews-open-button,.reviews-heading .demo-note{display:none}
   .reviews-open-mobile{display:inline-flex;width:100%;min-height:48px;justify-content:center;margin-top:0}
+  .faq-heading .text-link{display:none}
+  .faq-mobile-cta{display:inline-flex;width:100%;min-height:48px;justify-content:center;margin-top:18px}
 }
