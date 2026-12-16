@@ -35,6 +35,7 @@ body.reviews-open{overflow:hidden}
 
 .hero-title-mobile,.hero-lede-mobile,.hero-description-mobile{display:none}
 .hero-phone{display:inline-block;margin:0 2px;color:#fff;font-size:16px;font-weight:800;letter-spacing:.2px}
+.about-mobile-gallery{display:none}
 
 @media(max-width:640px){
   .hero{min-height:590px}
@@ -51,4 +52,11 @@ body.reviews-open{overflow:hidden}
   .hero-email{font-size:clamp(14px,4.3vw,17px);line-height:1.5;overflow-wrap:anywhere}
   .hero-actions{order:4;display:grid;grid-template-columns:1fr;width:100%;gap:10px;margin-top:20px}
   .hero-actions>.button{width:100%;min-height:48px;justify-content:center;font-size:14px}
+  .desktop-about-image{display:none}
+  .about-mobile-gallery{display:block;width:100%;min-width:0;overflow:hidden}
+  .about-gallery-track{display:flex;gap:14px;overflow-x:auto;padding:8px 20px 24px;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .about-gallery-track::-webkit-scrollbar{display:none}
+  .about-gallery-card{position:relative;flex:0 0 min(82vw,420px);aspect-ratio:1;margin:0;overflow:hidden;border-radius:18px;background:#0b2035;scroll-snap-align:start;box-shadow:0 20px 38px #020c16a6,0 5px 14px #020c1670}
+  .about-gallery-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+  .about-gallery-card .image-tag{left:14px;bottom:14px;padding:11px 13px;border-radius:4px;font-size:10px}
 }
