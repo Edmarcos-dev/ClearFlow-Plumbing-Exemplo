@@ -60,3 +60,11 @@ body.reviews-open{overflow:hidden}
   .about-gallery-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
   .about-gallery-card .image-tag{left:14px;bottom:14px;padding:11px 13px;border-radius:4px;font-size:10px}
 }
+.step-connector{display:flex;align-items:center;justify-content:center;height:2px;color:#d59527;line-height:1}
+.step-connector::before{content:"";flex:1;border-top:2px dotted currentColor}
+.step-connector::after{content:"";flex:0 0 8px;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-4px}
+@media(max-width:640px){
+  .step-connector{width:2px;height:29px;margin:0 auto;flex-direction:column;transform:none}
+  .step-connector::before{width:0;height:auto;flex:1;border-top:0;border-left:2px dotted currentColor}
+  .step-connector::after{margin:-4px 0 0;transform:rotate(135deg)}
+}
