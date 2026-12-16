@@ -1,5 +1,22 @@
 import { integrationConfig } from './config.js';
 
+const allowedHosts = {
+  whatsapp: new Set(['wa.me', 'api.whatsapp.com']),
+  instagram: new Set(['instagram.com', 'www.instagram.com']),
+  telegram: new Set(['t.me', 'telegram.me']),
+};
+
+function getSafeHttpsUrl(value, hosts) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    if (hosts && !hosts.has(url.hostname.toLowerCase())) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
 export function configurePublicLinks() {
   document.querySelectorAll('[data-contact-email-link]').forEach((link) => {
     link.href = `mailto:${integrationConfig.contactEmail}`;
@@ -28,15 +45,14 @@ export function configurePublicLinks() {
       return;
     }
 
-    try {
-      const socialUrl = new URL(destination);
-      if (socialUrl.protocol !== 'https:') throw new Error('Social profile URLs must use HTTPS.');
+    const socialUrl = getSafeHttpsUrl(destination, allowedHosts[network]);
+    if (socialUrl) {
       link.href = socialUrl.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.removeAttribute('aria-disabled');
       link.setAttribute('aria-label', `${label?.textContent || network} (opens in a new tab)`);
-    } catch {
+    } else {
       link.setAttribute('aria-disabled', 'true');
     }
   });
@@ -44,12 +60,14 @@ export function configurePublicLinks() {
   const reviewLink = document.querySelector('[data-review-link]');
   if (!reviewLink || !integrationConfig.reviewUrl) return;
 
-  try {
-    const reviewUrl = new URL(integrationConfig.reviewUrl);
-    if (reviewUrl.protocol !== 'https:') return;
+  const reviewUrl = getSafeHttpsUrl(integrationConfig.reviewUrl);
+  if (reviewUrl && (
+    reviewUrl.hostname === 'g.page'
+    || reviewUrl.hostname === 'maps.app.goo.gl'
+    || reviewUrl.hostname === 'google.com'
+    || reviewUrl.hostname.endsWith('.google.com')
+  )) {
     reviewLink.href = reviewUrl.href;
     reviewLink.hidden = false;
-  } catch {
-    // Keep the review link hidden until a valid HTTPS URL is configured.
   }
 }

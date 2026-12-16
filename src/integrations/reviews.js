@@ -17,6 +17,7 @@ const demoReviews = [
     rating: 5,
   },
 ];
+const maxReviewCount = 50;
 
 function renderReviews(container, reviews, isDemo = false) {
   container.replaceChildren();
@@ -59,7 +60,7 @@ function validateReviews(value) {
     && Number.isInteger(review.rating)
     && review.rating >= 1
     && review.rating <= 5
-  )).map((review) => ({
+  )).slice(0, maxReviewCount).map((review) => ({
     name: review.name.trim().slice(0, 100),
     comment: review.comment.trim().slice(0, 1500),
     rating: review.rating,
@@ -100,7 +101,13 @@ export function initializeReviewsDialog() {
       const feedUrl = new URL(integrationConfig.reviewFeedUrl);
       if (feedUrl.protocol !== 'https:') throw new Error('The review feed must use HTTPS.');
 
-      const response = await fetch(feedUrl);
+      const response = await fetch(feedUrl, {
+        headers: { Accept: 'application/json' },
+        credentials: 'omit',
+        redirect: 'error',
+        referrerPolicy: 'no-referrer',
+        signal: AbortSignal.timeout(15000),
+      });
       if (!response.ok) throw new Error(`Review feed returned ${response.status}.`);
 
       const reviews = validateReviews(await response.json());

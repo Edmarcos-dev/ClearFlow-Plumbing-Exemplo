@@ -46,11 +46,24 @@ const form = document.querySelector('#estimate-form');
 const status = document.querySelector('#form-status');
 const submitButton = form.querySelector('[type="submit"]');
 const fields = [...form.querySelectorAll('input, select, textarea')];
+const fieldLimits = {
+  'full-name': 100,
+  email: 254,
+  phone: 30,
+  service: 50,
+  message: 1500,
+};
 const messages = {
   valueMissing: 'Please complete this field.',
   typeMismatch: 'Please enter a valid email address.',
   tooShort: 'Please add a little more detail.',
+  tooLong: 'Please shorten this field before continuing.',
+  invalidPhone: 'Please use a valid phone number with at least 7 digits.',
 };
+
+fields.forEach((field) => {
+  if (fieldLimits[field.name]) field.maxLength = fieldLimits[field.name];
+});
 
 function validate(field) {
   const issue = field.validity.valueMissing
@@ -59,8 +72,15 @@ function validate(field) {
       ? 'typeMismatch'
       : field.validity.tooShort
         ? 'tooShort'
-        : '';
-  document.querySelector(`#${field.id}-error`).textContent = issue ? messages[issue] : '';
+        : field.value.length > fieldLimits[field.name]
+          ? 'tooLong'
+          : field.name === 'phone'
+            && (!/^[+()0-9.\s-]+$/.test(field.value.trim())
+              || field.value.replace(/\D/g, '').length < 7)
+              ? 'invalidPhone'
+              : '';
+  const error = form.querySelector(`#${field.id}-error`);
+  if (error) error.textContent = issue ? messages[issue] : '';
   field.setAttribute('aria-invalid', String(Boolean(issue)));
   return !issue;
 }
