@@ -67,17 +67,17 @@ function validateReviews(value) {
 }
 
 export function initializeReviewsDialog() {
-  const trigger = document.querySelector('[data-open-reviews]');
+  const triggers = document.querySelectorAll('[data-open-reviews]');
   const dialog = document.querySelector('#reviews-dialog');
   const closeButton = dialog?.querySelector('[data-close-reviews]');
   const list = dialog?.querySelector('[data-review-list]');
   const notice = dialog?.querySelector('[data-review-demo-notice]');
   const status = dialog?.querySelector('[data-review-status]');
-  if (!trigger || !dialog || !closeButton || !list || !notice || !status) return;
+  if (!triggers.length || !dialog || !closeButton || !list || !notice || !status) return;
 
   let hasLoadedReviews = false;
 
-  trigger.addEventListener('click', async () => {
+  triggers.forEach((trigger) => trigger.addEventListener('click', async () => {
     if (!dialog.open) {
       dialog.showModal();
       document.body.classList.add('reviews-open');
@@ -111,7 +111,7 @@ export function initializeReviewsDialog() {
     } catch {
       status.textContent = 'Reviews could not be loaded right now. Please try again later.';
     }
-  });
+  }));
 
   dialog.addEventListener('close', () => document.body.classList.remove('reviews-open'));
   closeButton.addEventListener('click', () => dialog.close());

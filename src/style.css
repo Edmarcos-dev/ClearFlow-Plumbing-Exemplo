@@ -68,3 +68,8 @@ body.reviews-open{overflow:hidden}
   .step-connector::before{width:0;height:auto;flex:1;border-top:0;border-left:2px dotted currentColor}
   .step-connector::after{margin:-4px 0 0;transform:rotate(135deg)}
 }
+.reviews-open-mobile{display:none}
+@media(max-width:640px){
+  .reviews-heading .reviews-open-button,.reviews-heading .demo-note{display:none}
+  .reviews-open-mobile{display:inline-flex;width:100%;min-height:48px;justify-content:center;margin-top:0}
+}
