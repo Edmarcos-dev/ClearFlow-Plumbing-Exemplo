@@ -1,5 +1,5 @@
 import './style.css';
-import { submitLead } from './integrations/lead-submission.js';
+import { leadFieldLimits, submitLead } from './integrations/lead-submission.js';
 import { configurePublicLinks } from './integrations/public-links.js';
 import { initializeReviewsDialog } from './integrations/reviews.js';
 
@@ -28,15 +28,19 @@ configurePublicLinks();
 initializeReviewsDialog();
 
 const revealItems = document.querySelectorAll('.reveal');
+// Keep all content visible when motion is reduced or IntersectionObserver is unavailable.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 },
+  );
   revealItems.forEach((item) => observer.observe(item));
 } else {
   revealItems.forEach((item) => item.classList.add('is-visible'));
@@ -46,13 +50,6 @@ const form = document.querySelector('#estimate-form');
 const status = document.querySelector('#form-status');
 const submitButton = form.querySelector('[type="submit"]');
 const fields = [...form.querySelectorAll('input, select, textarea')];
-const fieldLimits = {
-  'full-name': 100,
-  email: 254,
-  phone: 30,
-  service: 50,
-  message: 1500,
-};
 const messages = {
   valueMissing: 'Please complete this field.',
   typeMismatch: 'Please enter a valid email address.',
@@ -62,7 +59,7 @@ const messages = {
 };
 
 fields.forEach((field) => {
-  if (fieldLimits[field.name]) field.maxLength = fieldLimits[field.name];
+  if (leadFieldLimits[field.name]) field.maxLength = leadFieldLimits[field.name];
 });
 
 function validate(field) {
@@ -72,13 +69,13 @@ function validate(field) {
       ? 'typeMismatch'
       : field.validity.tooShort
         ? 'tooShort'
-        : field.value.length > fieldLimits[field.name]
+        : field.value.length > leadFieldLimits[field.name]
           ? 'tooLong'
-          : field.name === 'phone'
-            && (!/^[+()0-9.\s-]+$/.test(field.value.trim())
-              || field.value.replace(/\D/g, '').length < 7)
-              ? 'invalidPhone'
-              : '';
+          : field.name === 'phone' &&
+              (!/^[+()0-9.\s-]+$/.test(field.value.trim()) ||
+                field.value.replace(/\D/g, '').length < 7)
+            ? 'invalidPhone'
+            : '';
   const error = form.querySelector(`#${field.id}-error`);
   if (error) error.textContent = issue ? messages[issue] : '';
   field.setAttribute('aria-invalid', String(Boolean(issue)));
@@ -102,7 +99,8 @@ form.addEventListener('submit', async (event) => {
   try {
     const result = await submitLead(payload);
     if (result.mode === 'email-draft') {
-      status.textContent = 'Opening a draft in your email app. The example inbox is not connected and cannot receive this message.';
+      status.textContent =
+        'Opening a draft in your email app. The example inbox is not connected and cannot receive this message.';
       window.location.href = result.url;
       return;
     }

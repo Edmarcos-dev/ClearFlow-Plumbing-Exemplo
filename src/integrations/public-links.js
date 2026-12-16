@@ -1,5 +1,6 @@
 import { integrationConfig } from './config.js';
 
+// HTTPS alone is not enough: each social icon should only lead to its own platform.
 const allowedHosts = {
   whatsapp: new Set(['wa.me', 'api.whatsapp.com']),
   instagram: new Set(['instagram.com', 'www.instagram.com']),
@@ -61,12 +62,13 @@ export function configurePublicLinks() {
   if (!reviewLink || !integrationConfig.reviewUrl) return;
 
   const reviewUrl = getSafeHttpsUrl(integrationConfig.reviewUrl);
-  if (reviewUrl && (
-    reviewUrl.hostname === 'g.page'
-    || reviewUrl.hostname === 'maps.app.goo.gl'
-    || reviewUrl.hostname === 'google.com'
-    || reviewUrl.hostname.endsWith('.google.com')
-  )) {
+  if (
+    reviewUrl &&
+    (reviewUrl.hostname === 'g.page' ||
+      reviewUrl.hostname === 'maps.app.goo.gl' ||
+      reviewUrl.hostname === 'google.com' ||
+      reviewUrl.hostname.endsWith('.google.com'))
+  ) {
     reviewLink.href = reviewUrl.href;
     reviewLink.hidden = false;
   }

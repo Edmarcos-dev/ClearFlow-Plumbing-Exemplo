@@ -7,7 +7,7 @@ const allowedServices = new Set([
   'Other residential plumbing',
 ]);
 
-const fieldLimits = {
+export const leadFieldLimits = {
   name: 100,
   email: 254,
   phone: 30,
@@ -16,8 +16,9 @@ const fieldLimits = {
 };
 
 function normalizeLeadPayload(payload) {
+  // These browser checks reduce accidental and oversized submissions; the receiving server must repeat them.
   const values = {};
-  for (const [field, maxLength] of Object.entries(fieldLimits)) {
+  for (const [field, maxLength] of Object.entries(leadFieldLimits)) {
     const value = payload?.[field];
     if (typeof value !== 'string') throw new Error(`Invalid ${field} field.`);
     values[field] = value.trim();

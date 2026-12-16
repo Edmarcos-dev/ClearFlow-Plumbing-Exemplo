@@ -1,6 +1,7 @@
 const env = import.meta.env;
 const configuredEmail = env.VITE_CONTACT_EMAIL?.trim() || '';
 
+// VITE_ variables are embedded in the public bundle; keep private credentials on a server.
 export const integrationConfig = {
   contactEmail: configuredEmail || 'hello@clearflowplumbing.example',
   isDemoEmail: configuredEmail.length === 0,
