@@ -147,11 +147,23 @@
           ><span class="hero-license-badge">● TX RMP Lic. M-00000 · Example</span>
         </div>
       </section>
-      <section class="trust-bar" aria-label="What you can expect">
-        <div><b>✓</b> Professional service</div>
-        <div><b>↗</b> Clear communication</div>
-        <div><b>⌂</b> Reliable solutions</div>
-        <div><b>♡</b> Customer-focused approach</div>
+      <section class="trust-bar" aria-label="Example highlights for residential plumbing">
+        <div>
+          <b>✓</b>
+          <span>Licensed, Bonded &amp; Insured<small>TX RMP M-00000 · Example</small></span>
+        </div>
+        <div>
+          <b>◷</b>
+          <span>24/7 Emergency Response<small>Example availability</small></span>
+        </div>
+        <div>
+          <b>$</b>
+          <span>Upfront Pricing<small>Example policy</small></span>
+        </div>
+        <div>
+          <b>⌖</b>
+          <span>Austin &amp; Nearby ZIPs<small>Example service area</small></span>
+        </div>
       </section>
       <section class="section" id="services">
         <div class="section-heading reveal">
@@ -210,6 +222,22 @@
               >Call Our Team <span aria-hidden="true">↗</span></a
             >
           </article>
+        </div>
+        <div class="service-areas reveal" aria-labelledby="service-areas-title">
+          <div class="service-areas-header">
+            <h3 id="service-areas-title">Areas Served in Austin</h3>
+            <p>Example coverage &amp; ZIP codes — replace with your company’s real service area.</p>
+          </div>
+          <ul class="service-areas-list">
+            <li>Downtown · 78701</li>
+            <li>East Austin · 78702</li>
+            <li>South Congress · 78704</li>
+            <li>Mueller · 78723</li>
+            <li>Hyde Park · 78751</li>
+            <li>Round Rock · 78664</li>
+            <li>Cedar Park · 78613</li>
+            <li>Pflugerville · 78660</li>
+          </ul>
         </div>
       </section>
       <section class="about-section" id="about">
@@ -670,12 +698,43 @@
                 ><small id="message-error" class="field-error"></small>
               </div>
             </div>
+            <label class="sms-consent" for="sms-consent">
+              <input id="sms-consent" name="smsConsent" type="checkbox" />
+              <span>
+                <strong>Optional (example):</strong> I agree to receive SMS updates about my
+                estimate request. Msg &amp; data rates may apply. Reply STOP to opt out. Consent is
+                not required to request service.
+              </span>
+            </label>
             <button class="button button-orange form-submit" type="submit">
               Email Our Team <span>→</span>
             </button>
             <p class="form-status" id="form-status" role="status" aria-live="polite">
               Demo request form. Connect a company CRM endpoint before launch; the example inbox
               cannot receive messages.
+            </p>
+            <p class="form-legal-note">
+              By using this template in production, review our
+              <button
+                class="inline-legal-link"
+                type="button"
+                data-open-legal="privacy"
+                aria-haspopup="dialog"
+                aria-controls="legal-dialog"
+              >
+                Privacy Policy
+              </button>
+              and
+              <button
+                class="inline-legal-link"
+                type="button"
+                data-open-legal="terms"
+                aria-haspopup="dialog"
+                aria-controls="legal-dialog"
+              >
+                Terms of Service
+              </button>
+              placeholders.
             </p>
           </form>
         </div>
@@ -745,7 +804,15 @@
         </div>
         <div class="footer-column">
           <h2>Contact</h2>
-          <span>Austin, TX</span><span>Fictional number: <strong>+1 (512) 555-0147</strong></span
+          <span>Austin, TX</span
+          ><span
+            >TX RMP Lic.: <strong>M-00000</strong> <small>(example)</small></span
+          ><span
+            ><small
+              >Regulated by the Texas State Board of Plumbing Examiners (placeholder notice —
+              replace with real RMP details and TSBPE contact info before launch).</small
+            ></span
+          ><span>Fictional number: <strong>+1 (512) 555-0147</strong></span
           ><span
             >Email:
             <a data-contact-email-link href="mailto:hello@clearflowplumbing.example"
@@ -756,10 +823,74 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="year"></span> ClearFlow Plumbing. All rights reserved.</span
-        ><span>Company details shown as placeholders until verified.</span>
+        <span>© <span id="year"></span> ClearFlow Plumbing. All rights reserved.</span>
+        <div class="footer-legal-links">
+          <button
+            class="footer-legal-button"
+            type="button"
+            data-open-legal="privacy"
+            aria-haspopup="dialog"
+            aria-controls="legal-dialog"
+          >
+            Privacy Policy
+          </button>
+          <span aria-hidden="true">·</span>
+          <button
+            class="footer-legal-button"
+            type="button"
+            data-open-legal="terms"
+            aria-haspopup="dialog"
+            aria-controls="legal-dialog"
+          >
+            Terms of Service
+          </button>
+        </div>
+        <span>Demo site — all company details are fictional placeholders.</span>
       </div>
     </footer>
+    <dialog class="reviews-dialog legal-dialog" id="legal-dialog" aria-labelledby="legal-dialog-title">
+      <div class="reviews-dialog-inner">
+        <header class="reviews-dialog-header">
+          <div>
+            <p class="eyebrow"><i></i> Template placeholders</p>
+            <h2 id="legal-dialog-title">Privacy Policy &amp; Terms</h2>
+          </div>
+          <button
+            class="reviews-dialog-close"
+            type="button"
+            data-close-legal
+            aria-label="Close legal information"
+          >
+            ×
+          </button>
+        </header>
+        <p class="review-demo-notice">
+          EXAMPLE TEXT — Replace with your attorney-reviewed Privacy Policy, Terms of Service, and
+          state licensing disclosures before launching for a real business.
+        </p>
+        <div class="legal-dialog-body">
+          <section id="legal-privacy">
+            <h3>Privacy Policy (Placeholder)</h3>
+            <p>
+              This demo site does not store personal data on a server. Before launch, disclose what
+              information your form collects (name, email, phone, service details), how you use and
+              store it, third-party CRM/analytics tools, SMS opt-in/opt-out terms, and how visitors
+              can request deletion under applicable U.S. state privacy laws.
+            </p>
+          </section>
+          <section id="legal-terms">
+            <h3>Terms of Service &amp; Disclosures (Placeholder)</h3>
+            <p>
+              All claims shown on this demo (such as license numbers, 24/7 availability, insurance,
+              pricing, service areas, and sample reviews) are illustrative placeholders only and do
+              not represent a real plumbing company. Before launch, verify every claim for accuracy
+              under FTC rules and display required state licensing details (for Texas, TSBPE Rule
+              22 TAC § 367.10).
+            </p>
+          </section>
+        </div>
+      </div>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -27,6 +27,26 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 configurePublicLinks();
 initializeReviewsDialog();
 
+const legalDialog = document.querySelector('#legal-dialog');
+const legalClose = legalDialog?.querySelector('[data-close-legal]');
+if (legalDialog && legalClose) {
+  document.querySelectorAll('[data-open-legal]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (!legalDialog.open) {
+        legalDialog.showModal();
+        document.body.classList.add('reviews-open');
+      }
+      const sectionId = trigger.dataset.openLegal === 'terms' ? 'legal-terms' : 'legal-privacy';
+      legalDialog.querySelector(`#${sectionId}`)?.scrollIntoView({ block: 'start' });
+    });
+  });
+  legalDialog.addEventListener('close', () => document.body.classList.remove('reviews-open'));
+  legalClose.addEventListener('click', () => legalDialog.close());
+  legalDialog.addEventListener('click', (event) => {
+    if (event.target === legalDialog) legalDialog.close();
+  });
+}
+
 const revealItems = document.querySelectorAll('.reveal');
 // Keep all content visible when motion is reduced or IntersectionObserver is unavailable.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -49,7 +69,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 const form = document.querySelector('#estimate-form');
 const status = document.querySelector('#form-status');
 const submitButton = form.querySelector('[type="submit"]');
-const fields = [...form.querySelectorAll('input, select, textarea')];
+const fields = [...form.querySelectorAll('input:not([type="checkbox"]), select, textarea')];
 const errorElements = new Map();
 const phonePattern = /^[+()0-9.\s-]+$/;
 const nonDigitPattern = /\D/g;
