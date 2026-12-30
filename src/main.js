@@ -32,14 +32,14 @@ const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
+      for (const entry of entries) {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
-      });
+      }
     },
-    { threshold: 0.12 },
+    { threshold: 0.1, rootMargin: '0px 0px 40px 0px' },
   );
   revealItems.forEach((item) => observer.observe(item));
 } else {
@@ -50,6 +50,9 @@ const form = document.querySelector('#estimate-form');
 const status = document.querySelector('#form-status');
 const submitButton = form.querySelector('[type="submit"]');
 const fields = [...form.querySelectorAll('input, select, textarea')];
+const errorElements = new Map();
+const phonePattern = /^[+()0-9.\s-]+$/;
+const nonDigitPattern = /\D/g;
 const messages = {
   valueMissing: 'Please complete this field.',
   typeMismatch: 'Please enter a valid email address.',
@@ -60,6 +63,8 @@ const messages = {
 
 fields.forEach((field) => {
   if (leadFieldLimits[field.name]) field.maxLength = leadFieldLimits[field.name];
+  const error = form.querySelector(`#${field.id}-error`);
+  if (error) errorElements.set(field, error);
 });
 
 function validate(field) {
@@ -72,11 +77,11 @@ function validate(field) {
         : field.value.length > leadFieldLimits[field.name]
           ? 'tooLong'
           : field.name === 'phone' &&
-              (!/^[+()0-9.\s-]+$/.test(field.value.trim()) ||
-                field.value.replace(/\D/g, '').length < 7)
+              (!phonePattern.test(field.value.trim()) ||
+                field.value.replace(nonDigitPattern, '').length < 7)
             ? 'invalidPhone'
             : '';
-  const error = form.querySelector(`#${field.id}-error`);
+  const error = errorElements.get(field);
   if (error) error.textContent = issue ? messages[issue] : '';
   field.setAttribute('aria-invalid', String(Boolean(issue)));
   return !issue;

@@ -152,7 +152,20 @@ summary:focus-visible {
   inset: 0;
 }
 .hero-photo {
-  background: url('/images/clearflow-service-team.jpg') center 54% / cover;
+  display: block;
+  overflow: hidden;
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.cover-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .hero-shade {
   background: linear-gradient(
@@ -223,29 +236,7 @@ h2 em {
   gap: 28px;
   margin-top: 28px;
 }
-.phone-link {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 13px;
-  font-weight: 700;
-}
-.phone-icon {
-  width: 35px;
-  height: 35px;
-  border: 1px solid #ffffff70;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--orange);
-}
-.phone-link small {
-  display: block;
-  color: #c3d0db;
-  font-size: 10px;
-  font-weight: 400;
-  margin-bottom: 2px;
-}
+
 .hero-caption {
   margin-top: 56px;
   display: flex;
@@ -412,7 +403,37 @@ h2 em {
   background: #0b2035df;
   padding: 12px 15px;
   font-size: 10px;
+  line-height: 1.45;
   border-radius: 3px;
+  color: #fff;
+}
+.image-tag-license {
+  display: block;
+  margin-top: 3px;
+  padding-left: 11px;
+  color: #d4dce4;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.image-tag-compact {
+  left: 14px;
+  bottom: 14px;
+  padding: 8px 11px;
+  font-size: 9px;
+}
+.hero-license-badge {
+  background: #0b2035df;
+  padding: 5px 9px;
+  border-radius: 3px;
+  text-shadow: none;
+  font-weight: 600;
+}
+.hero-license-badge:first-letter {
+  color: var(--orange);
+}
+.hero-photo-label {
+  align-items: center;
 }
 .about-copy {
   padding: 78px 50px 72px max(50px, calc((100vw - 1160px) / 2));
@@ -533,6 +554,8 @@ h2 em {
 .reviews-section {
   background: var(--deep);
   color: #fff;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
 }
 .reviews-inner {
   display: grid;
@@ -612,6 +635,8 @@ h2 em {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: 85px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
 }
 .faq-heading h2 {
   margin-bottom: 15px;
@@ -671,6 +696,8 @@ h2 em {
   background: var(--navy);
   color: #fff;
   padding: 85px 32px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
 }
 .contact-inner {
   max-width: 1096px;
@@ -689,14 +716,9 @@ h2 em {
   line-height: 1.8;
   max-width: 390px;
 }
-.contact-placeholder {
-  color: #d1dbe4;
-  font-size: 11px;
-  line-height: 1.6;
-  margin-top: 26px;
-  max-width: 390px;
-}
+
 .contact-photo {
+  position: relative;
   height: 150px;
   margin-top: 30px;
   overflow: hidden;
@@ -799,6 +821,8 @@ h2 em {
   background: #091b2c;
   color: #c6d1db;
   padding: 50px 32px 17px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
 }
 .footer-main {
   max-width: 1160px;
@@ -875,8 +899,8 @@ h2 em {
     padding-left: 32px;
     padding-right: 32px;
   }
-  .hero-photo {
-    background-position: 58% center;
+  .hero-photo img {
+    object-position: 58% center;
   }
   .hero-shade {
     background: linear-gradient(90deg, #0b2035f7, #0b2035df 43%, #0b203579 78%, #0b20353d);
@@ -1013,8 +1037,8 @@ h2 em {
     min-height: 670px;
     align-items: flex-end;
   }
-  .hero-photo {
-    background-position: 57% center;
+  .hero-photo img {
+    object-position: 57% center;
   }
   .hero-shade {
     background: linear-gradient(0deg, #0b2035ed 4%, #0b2035d9 37%, #0b203580 72%, #0b20351f);
@@ -1042,9 +1066,7 @@ h2 em {
     padding: 14px 15px;
     font-size: 12px;
   }
-  .phone-link {
-    font-size: 12px;
-  }
+
   .hero-caption {
     margin-top: 35px;
   }
@@ -1224,10 +1246,7 @@ h2 em {
     gap: 9px;
     font-size: 11px;
   }
-  .phone-icon {
-    width: 31px;
-    height: 31px;
-  }
+
   .review-cards {
     grid-template-columns: 1fr;
   }
@@ -1688,6 +1707,11 @@ body.reviews-open {
     padding: 11px 13px;
     border-radius: 4px;
     font-size: 10px;
+  }
+  .contact-photo .image-tag-compact {
+    left: 10px;
+    bottom: 10px;
+    padding: 6px 9px;
   }
 }
 .step-connector {
